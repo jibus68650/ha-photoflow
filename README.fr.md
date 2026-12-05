@@ -10,6 +10,16 @@
 
 PhotoFlow transforme une tablette, un ordinateur ou un navigateur compatible en cadre photo numérique. Il affiche vos photos locales ou celles d’un NAS, avec des animations fluides, une horloge et une date facultatives ainsi que la météo en option. Utilisable comme diaporama autonome ou comme économiseur Web natif de Fully Kiosk Browser, sans abonnement ni compte photo cloud.
 
+## Aperçu de PhotoFlow
+
+![Deux photos verticales côte à côte, avec l’heure, la date et la météo](docs/images/paired-portraits.webp)
+
+Photos sur Pexels · [Église à Ouro Preto](https://www.pexels.com/fr-fr/photo/eglise-coloniale-dans-le-paysage-brumeux-d-ouro-preto-41049099/) · [Portrait de rue à Sa Đéc](https://www.pexels.com/fr-fr/photo/portrait-de-rue-nocturne-a-sa-dec-vietnam-40063777/)
+
+![Photo en plein écran avec l’horloge et la météo](docs/images/autumn-park.webp)
+
+Photo sur Pexels · [Promenade dans un parc en automne](https://www.pexels.com/fr-fr/photo/couple-se-promenant-main-dans-la-main-dans-un-parc-d-automne-41040646/)
+
 ## À propos du projet
 
 J’ai créé PhotoFlow avec l’aide de ChatGPT. Je n’assure pas le débogage du logiciel.

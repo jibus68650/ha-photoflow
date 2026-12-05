@@ -10,6 +10,16 @@
 
 PhotoFlow turns a tablet, computer or compatible browser into a digital photo frame. Browse your own photos from local media or a NAS, with smooth motion, an optional clock and date, and optional local weather. Use it as a standalone slideshow or as the native web screensaver in Fully Kiosk Browser. No subscription or cloud photo account is required.
 
+## PhotoFlow preview
+
+![Two portrait photos side by side with the clock, date and weather](docs/images/paired-portraits.webp)
+
+Photos on Pexels · [Church in Ouro Preto](https://www.pexels.com/fr-fr/photo/eglise-coloniale-dans-le-paysage-brumeux-d-ouro-preto-41049099/) · [Street portrait in Sa Đéc](https://www.pexels.com/fr-fr/photo/portrait-de-rue-nocturne-a-sa-dec-vietnam-40063777/)
+
+![Full-screen photo with the clock and weather](docs/images/autumn-park.webp)
+
+Photo on Pexels · [Autumn walk in the park](https://www.pexels.com/fr-fr/photo/couple-se-promenant-main-dans-la-main-dans-un-parc-d-automne-41040646/)
+
 ## About this project
 
 I created PhotoFlow with the help of ChatGPT. I do not provide debugging support for this software.
