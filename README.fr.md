@@ -2,6 +2,8 @@
 
 [![Version](https://img.shields.io/badge/version-1.3.1-blue)](photoflow/CHANGELOG.md) [![Licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
+[![Ajouter PhotoFlow à Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjibus68650%2Fha-photoflow)
+
 **Diaporama photo et économiseur d’écran léger pour Home Assistant, inspiré du mode ambiant de Google TV.**
 
 [🇬🇧 English documentation](README.md)

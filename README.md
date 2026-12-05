@@ -2,6 +2,8 @@
 
 [![Version](https://img.shields.io/badge/version-1.3.1-blue)](photoflow/CHANGELOG.md) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+[![Add to Home Assistant](https://img.shields.io/badge/Add_to_Home_Assistant-03A9F4?style=for-the-badge&logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjibus68650%2Fha-photoflow)
+
 **A lightweight photo slideshow and screensaver for Home Assistant, inspired by Google TV Ambient Mode.**
 
 [🇫🇷 Documentation française](README.fr.md)
