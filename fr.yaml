@@ -1,0 +1,69 @@
+configuration:
+  photo_dir:
+    name: Dossier des photos
+    description: Sous-dossier de /media contenant les photos.
+  access_key:
+    name: Clé d’accès
+    description: 'Obligatoire : 16 à 128 lettres, chiffres, tirets ou underscores.
+      Utiliser une clé aléatoire unique.'
+  display_seconds:
+    name: Durée d’affichage (s)
+    description: Durée par diapositive, de 5 à 300 secondes.
+  fade_seconds:
+    name: Durée du fondu (s)
+    description: De 0 à 5 secondes, limitée à la moitié de la durée d’affichage.
+  refresh_seconds:
+    name: Actualisation des photos (s)
+    description: Relire la liste des photos toutes les 30 à 3600 secondes.
+  show_date_time:
+    name: Afficher la date et l’heure
+    description: Afficher ensemble la date et l’heure au format 24 h.
+  date_time_size:
+    name: Taille de la date, de l’heure et de la météo
+    description: Small (75 %), medium (100 %, taille d’origine) ou big (140 %). Appliqué uniquement si la date et l’heure sont activées. La météo seule conserve la taille medium.
+  crop_to_fill:
+    name: Remplir l’écran
+    description: Recadrer les photos pour remplir leur zone sans les déformer.
+  enable_zoom:
+    name: Activer le zoom
+    description: Activer les zooms avant et arrière progressifs et aléatoires.
+  enable_tilt:
+    name: Activer le panoramique
+    description: Activer les déplacements horizontaux et verticaux, sans rotation.
+  zoom_percent:
+    name: Amplitude du zoom (%)
+    description: Amplitude de 0 à 100 %. Zéro désactive le zoom.
+  pan_horizontal_percent:
+    name: Déplacement horizontal (%)
+    description: Distance totale, de 0 à 100 % de la largeur de la zone photo.
+  pan_vertical_percent:
+    name: Déplacement vertical (%)
+    description: Distance totale, de 0 à 100 % de la hauteur de la zone photo.
+  show_weather:
+    name: Afficher la météo
+    description: 'Activer Open-Meteo. Désactivé : aucune requête météo ou de géolocalisation
+      externe.'
+  weather_city:
+    name: Ville ou code postal
+    description: Obligatoire lorsque la météo est activée.
+  weather_country:
+    name: Code pays météo
+    description: Code pays à deux lettres (FR, DE, US…). Obligatoire si la météo est
+      activée.
+  weather_unit:
+    name: Unité de température
+    description: Choisir Celsius ou Fahrenheit.
+  weather_refresh_minutes:
+    name: Actualisation météo (min)
+    description: Intervalle de mise à jour du cache partagé, de 15 à 180 minutes.
+  weather_show_location:
+    name: Afficher le lieu
+    description: Afficher le nom du lieu trouvé.
+  weather_show_description:
+    name: Afficher les conditions météo
+    description: Afficher les conditions météorologiques sous forme de texte.
+  language:
+    name: Langue d’affichage
+    description: Français (fr) ou anglais (en) pour la date, la météo et les messages.
+network:
+  8098/tcp: Diaporama HTTP local (clé d’accès requise).

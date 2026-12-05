@@ -1,0 +1,69 @@
+configuration:
+  photo_dir:
+    name: Photo directory
+    description: Subdirectory of /media containing the photos.
+  access_key:
+    name: Access key
+    description: 'Required: 16–128 letters, digits, hyphens or underscores. Use a
+      unique random key.'
+  display_seconds:
+    name: Display duration (s)
+    description: Display time per slide, 5–300 seconds.
+  fade_seconds:
+    name: Crossfade duration (s)
+    description: 0–5 seconds, capped at half the display duration.
+  refresh_seconds:
+    name: Photo list refresh (s)
+    description: Rescan the photo folder every 30–3600 seconds.
+  show_date_time:
+    name: Show date and time
+    description: Show the date and 24-hour clock together.
+  date_time_size:
+    name: Date, time and weather size
+    description: Small (75%), medium (100%, original), or big (140%). Only applied when Show date and time is enabled. Weather alone retains medium size.
+  crop_to_fill:
+    name: Fill the screen
+    description: Crop images to fill their area without stretching.
+  enable_zoom:
+    name: Enable zoom
+    description: Enable random progressive zoom-in and zoom-out.
+  enable_tilt:
+    name: Enable pan
+    description: Enable horizontal and vertical pan, not rotation.
+  zoom_percent:
+    name: Zoom amplitude (%)
+    description: Zoom amplitude from 0 to 100%. Zero disables zoom.
+  pan_horizontal_percent:
+    name: Horizontal pan distance (%)
+    description: Total horizontal travel, 0–100% of the photo area width.
+  pan_vertical_percent:
+    name: Vertical pan distance (%)
+    description: Total vertical travel, 0–100% of the photo area height.
+  show_weather:
+    name: Show weather
+    description: Enable Open-Meteo. When off, no external weather or location requests
+      are made.
+  weather_city:
+    name: Weather city or postal code
+    description: Required when weather is enabled.
+  weather_country:
+    name: Weather country code
+    description: Two-letter country code (FR, DE, US, etc.). Required when weather
+      is enabled.
+  weather_unit:
+    name: Temperature unit
+    description: Choose Celsius or Fahrenheit.
+  weather_refresh_minutes:
+    name: Weather refresh (min)
+    description: Shared server cache refresh interval, 15–180 minutes.
+  weather_show_location:
+    name: Show weather location
+    description: Show the resolved location label.
+  weather_show_description:
+    name: Show weather description
+    description: Show textual weather conditions.
+  language:
+    name: Display language
+    description: French (fr) or English (en) for date, weather and status messages.
+network:
+  8098/tcp: Direct local HTTP slideshow (access key required).
