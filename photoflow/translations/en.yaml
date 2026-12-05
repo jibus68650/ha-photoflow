@@ -17,7 +17,10 @@ configuration:
     description: Rescan the photo folder every 30–3600 seconds.
   show_date_time:
     name: Show date and time
-    description: Show the date and 24-hour clock together.
+    description: Show the date and time together.
+  time_format:
+    name: Time format
+    description: Choose 12h (5:30 PM) or 24h (17:30). Only used when Show date and time is enabled.
   date_time_size:
     name: Date, time and weather size
     description: Small (75%), medium (100%, original), or big (140%). Only applied when Show date and time is enabled. Weather alone retains medium size.

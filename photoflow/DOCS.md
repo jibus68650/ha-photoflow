@@ -43,7 +43,8 @@ Choose your own random key with 16–128 characters using letters, numbers, hyph
 | `display_seconds` | `15` | Display time per slide, 5–300 seconds. |
 | `fade_seconds` | `2` | 0–5 seconds, capped at half the display duration. |
 | `refresh_seconds` | `300` | Rescan the photo folder every 30–3600 seconds. |
-| `show_date_time` | true | Show the date and 24-hour clock together. |
+| `show_date_time` | true | Show the date and time together. |
+| `time_format` | `24h` | `12h` (5:30 PM) or `24h` (17:30). Uses the device’s local time zone, independently of its system time-format setting. Only effective when `show_date_time` is true. |
 | `date_time_size` | `medium` | `small` (75%), `medium` (100%, original) or `big` (140%). Applies to date, time and enabled weather only while `show_date_time` is true. Weather alone retains medium size. |
 | `crop_to_fill` | true | Crop images to fill their area without stretching. |
 | `enable_zoom` | true | Enable random progressive zoom-in and zoom-out. |
@@ -71,6 +72,7 @@ display_seconds: 15
 fade_seconds: 2
 refresh_seconds: 300
 show_date_time: true
+time_format: "24h"
 date_time_size: medium
 crop_to_fill: true
 enable_zoom: true
@@ -200,7 +202,8 @@ Choisir une clé aléatoire personnelle de 16 à 128 caractères composée de le
 | `display_seconds` | `15` | Durée par diapositive, de 5 à 300 secondes. |
 | `fade_seconds` | `2` | De 0 à 5 secondes, limitée à la moitié de la durée d’affichage. |
 | `refresh_seconds` | `300` | Relire la liste des photos toutes les 30 à 3600 secondes. |
-| `show_date_time` | true | Afficher ensemble la date et l’heure au format 24 h. |
+| `show_date_time` | true | Afficher ensemble la date et l’heure. |
+| `time_format` | `24h` | `12h` (5:30 PM) ou `24h` (17:30). Utilise le fuseau horaire de l’appareil, indépendamment de son format horaire système. Actif uniquement si `show_date_time` est vrai. |
 | `date_time_size` | `medium` | `small` (75 %), `medium` (100 %, taille d’origine) ou `big` (140 %). S’applique à la date, à l’heure et à la météo activée uniquement lorsque `show_date_time` est vrai. La météo seule garde la taille medium. |
 | `crop_to_fill` | true | Recadrer les photos pour remplir leur zone sans les déformer. |
 | `enable_zoom` | true | Activer les zooms avant et arrière progressifs et aléatoires. |
@@ -228,6 +231,7 @@ display_seconds: 15
 fade_seconds: 2
 refresh_seconds: 300
 show_date_time: true
+time_format: "24h"
 date_time_size: medium
 crop_to_fill: true
 enable_zoom: true

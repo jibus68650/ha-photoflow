@@ -1,6 +1,6 @@
 # PhotoFlow
 
-[![Version](https://img.shields.io/badge/version-1.3.1-blue)](photoflow/CHANGELOG.md) [![Licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue)](photoflow/CHANGELOG.md) [![Licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 [![Ajouter PhotoFlow à Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjibus68650%2Fha-photoflow)
 
@@ -10,13 +10,17 @@
 
 PhotoFlow transforme une tablette, un ordinateur ou un navigateur compatible en cadre photo numérique. Il affiche vos photos locales ou celles d’un NAS, avec des animations fluides, une horloge et une date facultatives ainsi que la météo en option. Utilisable comme diaporama autonome ou comme économiseur Web natif de Fully Kiosk Browser, sans abonnement ni compte photo cloud.
 
+## À propos du projet
+
+J’ai créé PhotoFlow avec l’aide de ChatGPT. Je n’assure pas le débogage du logiciel.
+
 ## Fonctionnalités
 
 - Défilement aléatoire, sans répétition des photos affichées avec succès avant la fin d’un cycle.
 - Photos paysage affichées seules ; portraits par deux côte à côte (le dernier portrait non apparié apparaît seul).
 - Recadrage plein écran facultatif, sans déformation ; transitions en fondu.
 - Zoom avant/arrière et déplacements panoramiques horizontaux/verticaux aléatoires (effet Ken Burns), configurables séparément.
-- Heure au format 24 h et date facultatives, langue française ou anglaise.
+- Heure au format 12 h ou 24 h et date facultatives, trois tailles d’affichage, langue française ou anglaise.
 - Météo Open-Meteo facultative, icônes jour/nuit, température, lieu et description.
 - Détection automatique des nouvelles photos et des sous-dossiers compatibles, sans limite de nombre de photos imposée.
 - Stockage local ou NAS ; originaux en lecture seule.
@@ -78,7 +82,8 @@ Choisir une clé aléatoire personnelle de 16 à 128 caractères composée de le
 | `display_seconds` | `15` | Durée par diapositive, de 5 à 300 secondes. |
 | `fade_seconds` | `2` | De 0 à 5 secondes, limitée à la moitié de la durée d’affichage. |
 | `refresh_seconds` | `300` | Relire la liste des photos toutes les 30 à 3600 secondes. |
-| `show_date_time` | true | Afficher ensemble la date et l’heure au format 24 h. |
+| `show_date_time` | true | Afficher ensemble la date et l’heure. |
+| `time_format` | `24h` | `12h` (5:30 PM) ou `24h` (17:30). Utilise le fuseau horaire de l’appareil, indépendamment de son format horaire système. Actif uniquement si `show_date_time` est vrai. |
 | `date_time_size` | `medium` | `small` (75 %), `medium` (100 %, taille d’origine) ou `big` (140 %). S’applique à la date, à l’heure et à la météo activée uniquement lorsque `show_date_time` est vrai. La météo seule garde la taille medium. |
 | `crop_to_fill` | true | Recadrer les photos pour remplir leur zone sans les déformer. |
 | `enable_zoom` | true | Activer les zooms avant et arrière progressifs et aléatoires. |
@@ -106,6 +111,7 @@ display_seconds: 15
 fade_seconds: 2
 refresh_seconds: 300
 show_date_time: true
+time_format: "24h"
 date_time_size: medium
 crop_to_fill: true
 enable_zoom: true

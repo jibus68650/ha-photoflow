@@ -1,5 +1,5 @@
 name: "PhotoFlow"
-version: "1.3.1"
+version: "1.3.2"
 slug: photoflow
 description: "Lightweight photo slideshow and screensaver inspired by Google TV Ambient Mode."
 arch:
@@ -27,6 +27,7 @@ options:
   fade_seconds: 2
   refresh_seconds: 300
   show_date_time: true
+  time_format: "24h"
   date_time_size: medium
   crop_to_fill: true
   enable_zoom: true
@@ -49,6 +50,7 @@ schema:
   fade_seconds: int(0,5)
   refresh_seconds: int(30,3600)
   show_date_time: bool
+  time_format: list(12h|24h)
   date_time_size: list(small|medium|big)
   crop_to_fill: bool
   enable_zoom: bool

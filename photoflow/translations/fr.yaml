@@ -17,7 +17,10 @@ configuration:
     description: Relire la liste des photos toutes les 30 à 3600 secondes.
   show_date_time:
     name: Afficher la date et l’heure
-    description: Afficher ensemble la date et l’heure au format 24 h.
+    description: Afficher ensemble la date et l’heure.
+  time_format:
+    name: Format de l’heure
+    description: Choisir 12h (5:30 PM) ou 24h (17:30). Utilisé uniquement si la date et l’heure sont activées.
   date_time_size:
     name: Taille de la date, de l’heure et de la météo
     description: Small (75 %), medium (100 %, taille d’origine) ou big (140 %). Appliqué uniquement si la date et l’heure sont activées. La météo seule conserve la taille medium.

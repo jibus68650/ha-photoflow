@@ -1,6 +1,6 @@
 # PhotoFlow
 
-[![Version](https://img.shields.io/badge/version-1.3.1-blue)](photoflow/CHANGELOG.md) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.3.2-blue)](photoflow/CHANGELOG.md) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [![Add to Home Assistant](https://img.shields.io/badge/Add_to_Home_Assistant-03A9F4?style=for-the-badge&logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjibus68650%2Fha-photoflow)
 
@@ -10,13 +10,17 @@
 
 PhotoFlow turns a tablet, computer or compatible browser into a digital photo frame. Browse your own photos from local media or a NAS, with smooth motion, an optional clock and date, and optional local weather. Use it as a standalone slideshow or as the native web screensaver in Fully Kiosk Browser. No subscription or cloud photo account is required.
 
+## About this project
+
+I created PhotoFlow with the help of ChatGPT. I do not provide debugging support for this software.
+
 ## Features
 
 - Random playback without repeating successfully displayed photos within a cycle.
 - Landscape photos displayed individually; portrait photos paired side by side (a remaining unpaired portrait is displayed alone).
 - Optional edge-to-edge cropping without stretching; smooth crossfades.
 - Random zoom-in/zoom-out and horizontal/vertical pan effects (Ken Burns style), individually configurable.
-- Optional date and 24-hour clock; three overlay sizes; French or English display language.
+- Optional date and clock (12-hour or 24-hour format); three overlay sizes; French or English display language.
 - Optional Open-Meteo weather, with day/night icons, temperature, location and condition text.
 - Automatic photo discovery, including supported subfolders, with no fixed photo count limit.
 - Local and NAS media support, read-only original files.
@@ -78,7 +82,8 @@ Choose your own random key with 16–128 characters using letters, numbers, hyph
 | `display_seconds` | `15` | Display time per slide, 5–300 seconds. |
 | `fade_seconds` | `2` | 0–5 seconds, capped at half the display duration. |
 | `refresh_seconds` | `300` | Rescan the photo folder every 30–3600 seconds. |
-| `show_date_time` | true | Show the date and 24-hour clock together. |
+| `show_date_time` | true | Show the date and time together. |
+| `time_format` | `24h` | `12h` (5:30 PM) or `24h` (17:30). Uses the device’s local time zone, independently of its system time-format setting. Only effective when `show_date_time` is true. |
 | `date_time_size` | `medium` | `small` (75%), `medium` (100%, original) or `big` (140%). Applies to date, time and enabled weather only while `show_date_time` is true. Weather alone retains medium size. |
 | `crop_to_fill` | true | Crop images to fill their area without stretching. |
 | `enable_zoom` | true | Enable random progressive zoom-in and zoom-out. |
@@ -106,6 +111,7 @@ display_seconds: 15
 fade_seconds: 2
 refresh_seconds: 300
 show_date_time: true
+time_format: "24h"
 date_time_size: medium
 crop_to_fill: true
 enable_zoom: true

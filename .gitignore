@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.env
+options.json
+*.log
+.DS_Store

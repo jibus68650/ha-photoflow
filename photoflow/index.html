@@ -14,7 +14,12 @@ let language='fr', tf, df;
 const clockOverlay=document.getElementById('clock'), dateTime=document.getElementById('date-time');
 const weatherBox=document.getElementById('weather'), weatherIcon=document.getElementById('weather-icon');
 let weatherEnabled=false, weatherShowLocation=false, weatherShowDescription=false, weatherAt=0, weatherBusy=false, weatherGeneration=0;
-function setLanguage(value){language=value==='en'?'en':'fr';document.documentElement.lang=language;const locale=language==='fr'?'fr-FR':'en-GB';tf=new Intl.DateTimeFormat(locale,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});df=new Intl.DateTimeFormat(locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function setLanguage(value,timeFormat='24h'){
+ language=value==='en'?'en':'fr';document.documentElement.lang=language;
+ const locale=language==='fr'?'fr-FR':'en-GB', twelveHour=timeFormat==='12h';
+ tf=new Intl.DateTimeFormat(locale,{hour:twelveHour?'numeric':'2-digit',minute:'2-digit',hourCycle:twelveHour?'h12':'h23'});
+ df=new Intl.DateTimeFormat(locale,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
 function overlay(){clockOverlay.hidden=dateTime.hidden&&weatherBox.hidden;}
 function clock(){if(dateTime.hidden)return;let d=new Date();document.getElementById('time').textContent=tf.format(d);document.getElementById('date').textContent=df.format(d);}
 setLanguage('fr');clock();setInterval(clock,1000);
@@ -45,7 +50,7 @@ async function updateWeather(){
  catch(e){if(generation===weatherGeneration)renderWeather(null);}finally{clearTimeout(timer);weatherBusy=false;}
 }
 function configureOverlay(data){
- setLanguage(data.language);dateTime.hidden=data.show_date_time===false;
+ setLanguage(data.language,data.time_format);dateTime.hidden=data.show_date_time===false;
  // Weather remains independent. The size setting is effective only with date/time.
  clockOverlay.dataset.size=!dateTime.hidden&&['small','medium','big'].includes(data.date_time_size)?data.date_time_size:'medium';
  clock();

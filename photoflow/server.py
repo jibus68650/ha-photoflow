@@ -40,6 +40,10 @@ if DATE_TIME_SIZE not in ('small', 'medium', 'big') or not PUBLIC['show_date_tim
     DATE_TIME_SIZE = 'medium'
 PUBLIC['date_time_size'] = DATE_TIME_SIZE
 
+# Preserve 24-hour display when upgrading older configurations.
+TIME_FORMAT = opts.get('time_format', '24h')
+PUBLIC['time_format'] = '12h' if TIME_FORMAT == '12h' else '24h'
+
 # Weather is opt-in. No external requests (including geocoding) are made
 # when disabled; all clients share one in-memory cache.
 WEATHER_ENABLED = opts.get('show_weather', False) is True
@@ -62,7 +66,7 @@ weather_updated = 0.0
 def fetch_json(endpoint, params):
     if not WEATHER_ENABLED:
         raise RuntimeError('Weather is disabled')
-    request = Request(endpoint + '?' + urlencode(params), headers={'User-Agent': 'PhotoFlow/1.3.1', 'Accept': 'application/json'})
+    request = Request(endpoint + '?' + urlencode(params), headers={'User-Agent': 'PhotoFlow/1.3.2', 'Accept': 'application/json'})
     with urlopen(request, timeout=10) as response:
         raw = response.read(262145)
     if len(raw) > 262144:

@@ -1,5 +1,10 @@
 # Changelog / Historique
 
+## 1.3.2
+
+- Add a configurable 12-hour or 24-hour clock. Defaults to 24h for compatibility; ignored when the clock is hidden. Uses the displaying device’s local time and requires no network requests. Update English and French configuration labels and documentation.
+- Ajout du format horaire 12 h ou 24 h, avec 24h par défaut pour conserver le comportement précédent. Réglage ignoré si l’horloge est masquée. Heure locale de l’appareil, sans requête réseau. Documentation et libellés français/anglais actualisés.
+
 ## 1.3.1
 
 - Add three date/time and weather overlay sizes: small (75%), medium (unchanged) and big (140%). The option is effective only when date/time is enabled; weather-only mode keeps medium size. Existing settings remain compatible.
