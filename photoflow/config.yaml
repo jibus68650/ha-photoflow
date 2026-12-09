@@ -1,5 +1,5 @@
 name: "PhotoFlow"
-version: "1.3.2"
+version: "1.3.7"
 slug: photoflow
 description: "Lightweight photo slideshow and screensaver inspired by Google TV Ambient Mode."
 arch:
@@ -21,48 +21,78 @@ map:
   - type: media
     read_only: true
 options:
+  # General
   photo_dir: "/media/DIAPORAMA"
   access_key: ""
+  language: fr
+  # Slideshow
   display_seconds: 15
   fade_seconds: 2
   refresh_seconds: 300
+  crop_to_fill: true
+  # Motion
+  enable_zoom: true
+  zoom_percent: 12
+  enable_tilt: true
+  pan_horizontal_percent: 10
+  pan_vertical_percent: 10
+  # Date and time
   show_date_time: true
   time_format: "24h"
   date_time_size: medium
-  crop_to_fill: true
-  enable_zoom: true
-  enable_tilt: true
-  zoom_percent: 12
-  pan_horizontal_percent: 10
-  pan_vertical_percent: 10
+  date_time_position: bottom_left
+  # Weather – general
   show_weather: false
+  weather_source: open_meteo
+  weather_unit: celsius
+  weather_show_description: false
+  # Open-Meteo
   weather_city: ""
   weather_country: ""
-  weather_unit: celsius
   weather_refresh_minutes: 30
   weather_show_location: false
-  weather_show_description: false
-  language: fr
+  # Local HTTP
+  local_temperature_key: ""
+  local_expiry_minutes: 15
+  local_show_conditions: false
+  # Logs
+  refresh_logging: changes_only
+  local_http_logging: false
 schema:
+  # General
   photo_dir: str
   access_key: password
+  language: list(fr|en)
+  # Slideshow
   display_seconds: int(5,300)
   fade_seconds: int(0,5)
   refresh_seconds: int(30,3600)
+  crop_to_fill: bool
+  # Motion
+  enable_zoom: bool
+  zoom_percent: int(0,100)
+  enable_tilt: bool
+  pan_horizontal_percent: int(0,100)
+  pan_vertical_percent: int(0,100)
+  # Date and time
   show_date_time: bool
   time_format: list(12h|24h)
   date_time_size: list(small|medium|big)
-  crop_to_fill: bool
-  enable_zoom: bool
-  enable_tilt: bool
-  zoom_percent: int(0,100)
-  pan_horizontal_percent: int(0,100)
-  pan_vertical_percent: int(0,100)
+  date_time_position: list(top_left|top_right|bottom_left|bottom_right|center)
+  # Weather – general
   show_weather: bool
+  weather_source: list(open_meteo|local_http)
+  weather_unit: list(celsius|fahrenheit)
+  weather_show_description: bool
+  # Open-Meteo
   weather_city: str
   weather_country: str
-  weather_unit: list(celsius|fahrenheit)
   weather_refresh_minutes: int(15,180)
   weather_show_location: bool
-  weather_show_description: bool
-  language: list(fr|en)
+  # Local HTTP
+  local_temperature_key: password
+  local_expiry_minutes: int(1,1440)
+  local_show_conditions: bool
+  # Logs
+  refresh_logging: list(disabled|changes_only|always)
+  local_http_logging: bool

@@ -1,72 +1,91 @@
 configuration:
   photo_dir:
-    name: Dossier des photos
+    name: "01 · Général — Dossier des photos"
     description: Sous-dossier de /media contenant les photos.
   access_key:
-    name: Clé d’accès
+    name: "01 · Général — Clé d’accès"
     description: 'Obligatoire : 16 à 128 lettres, chiffres, tirets ou underscores.
       Utiliser une clé aléatoire unique.'
+  language:
+    name: "01 · Général — Langue d’affichage"
+    description: Français (fr) ou anglais (en) pour la date, la météo et les messages.
   display_seconds:
-    name: Durée d’affichage (s)
+    name: "02 · Diaporama — Durée d’affichage (s)"
     description: Durée par diapositive, de 5 à 300 secondes.
   fade_seconds:
-    name: Durée du fondu (s)
+    name: "02 · Diaporama — Durée du fondu (s)"
     description: De 0 à 5 secondes, limitée à la moitié de la durée d’affichage.
   refresh_seconds:
-    name: Actualisation des photos (s)
+    name: "02 · Diaporama — Actualisation des photos (s)"
     description: Relire la liste des photos toutes les 30 à 3600 secondes.
-  show_date_time:
-    name: Afficher la date et l’heure
-    description: Afficher ensemble la date et l’heure.
-  time_format:
-    name: Format de l’heure
-    description: Choisir 12h (5:30 PM) ou 24h (17:30). Utilisé uniquement si la date et l’heure sont activées.
-  date_time_size:
-    name: Taille de la date, de l’heure et de la météo
-    description: Small (75 %), medium (100 %, taille d’origine) ou big (140 %). Appliqué uniquement si la date et l’heure sont activées. La météo seule conserve la taille medium.
   crop_to_fill:
-    name: Remplir l’écran
+    name: "02 · Diaporama — Remplir l’écran"
     description: Recadrer les photos pour remplir leur zone sans les déformer.
   enable_zoom:
-    name: Activer le zoom
+    name: "03 · Animations — Activer le zoom"
     description: Activer les zooms avant et arrière progressifs et aléatoires.
-  enable_tilt:
-    name: Activer le panoramique
-    description: Activer les déplacements horizontaux et verticaux, sans rotation.
   zoom_percent:
-    name: Amplitude du zoom (%)
+    name: "03 · Animations — Amplitude du zoom (%)"
     description: Amplitude de 0 à 100 %. Zéro désactive le zoom.
+  enable_tilt:
+    name: "03 · Animations — Activer le panoramique"
+    description: Activer les déplacements horizontaux et verticaux, sans rotation.
   pan_horizontal_percent:
-    name: Déplacement horizontal (%)
+    name: "03 · Animations — Déplacement horizontal (%)"
     description: Distance totale, de 0 à 100 % de la largeur de la zone photo.
   pan_vertical_percent:
-    name: Déplacement vertical (%)
+    name: "03 · Animations — Déplacement vertical (%)"
     description: Distance totale, de 0 à 100 % de la hauteur de la zone photo.
+  show_date_time:
+    name: "04 · Date et heure — Afficher la date et l’heure"
+    description: Afficher ensemble la date et l’heure.
+  time_format:
+    name: "04 · Date et heure — Format de l’heure"
+    description: Choisir 12h (5:30 PM) ou 24h (17:30). Utilisé uniquement si la date et l’heure sont activées.
+  date_time_size:
+    name: "04 · Date et heure — Taille de la date, de l’heure et de la météo"
+    description: Small (75 %), medium (100 %, taille d’origine) ou big (140 %). Appliqué uniquement si la date et l’heure sont activées. La météo seule conserve la taille medium.
+  date_time_position:
+    name: "04 · Date et heure — Position de la date, de l’heure et de la météo"
+    description: "Choisir top_left (en haut à gauche), top_right (en haut à droite), bottom_left (en bas à gauche, position d’origine), bottom_right (en bas à droite) ou center (au centre). S’applique aussi à la météo seule."
   show_weather:
-    name: Afficher la météo
-    description: 'Activer Open-Meteo. Désactivé : aucune requête météo ou de géolocalisation
-      externe.'
-  weather_city:
-    name: Ville ou code postal
-    description: Obligatoire lorsque la météo est activée.
-  weather_country:
-    name: Code pays météo
-    description: Code pays à deux lettres (FR, DE, US…). Obligatoire si la météo est
-      activée.
+    name: "05 · Météo – général — Afficher la météo ou la température"
+    description: Activer la source choisie. Désactivé, aucune requête météo externe ni réception HTTP.
+  weather_source:
+    name: "05 · Météo – général — Source météo et température"
+    description: Open-Meteo ou données reçues en HTTP local.
   weather_unit:
-    name: Unité de température
+    name: "05 · Météo – général — Unité de température"
     description: Choisir Celsius ou Fahrenheit.
+  weather_show_description:
+    name: "05 · Météo – général — Afficher les conditions météo"
+    description: Afficher les conditions météorologiques sous forme de texte.
+  weather_city:
+    name: "06 · Open-Meteo — Ville ou code postal"
+    description: Obligatoire uniquement avec Open-Meteo.
+  weather_country:
+    name: "06 · Open-Meteo — Code pays météo"
+    description: Code pays à deux lettres, obligatoire uniquement avec Open-Meteo.
   weather_refresh_minutes:
-    name: Actualisation météo (min)
+    name: "06 · Open-Meteo — Actualisation météo (min)"
     description: Intervalle de mise à jour du cache partagé, de 15 à 180 minutes.
   weather_show_location:
-    name: Afficher le lieu
-    description: Afficher le nom du lieu trouvé.
-  weather_show_description:
-    name: Afficher les conditions météo
-    description: Afficher les conditions météorologiques sous forme de texte.
-  language:
-    name: Langue d’affichage
-    description: Français (fr) ou anglais (en) pour la date, la météo et les messages.
+    name: "06 · Open-Meteo — Afficher le lieu"
+    description: Afficher le lieu résolu par Open-Meteo uniquement.
+  local_temperature_key:
+    name: "07 · HTTP local — Clé de réception HTTP locale"
+    description: Clé aléatoire distincte de la clé d’accès, de 16 à 128 caractères. Obligatoire en mode HTTP local.
+  local_expiry_minutes:
+    name: "07 · HTTP local — Expiration des données locales (min)"
+    description: Masquer séparément température et conditions après ce délai sans réception.
+  local_show_conditions:
+    name: "07 · HTTP local — Afficher les conditions météo locales"
+    description: Facultatif en mode HTTP local. Affiche l’icône des conditions HA sans remplacer la température mesurée.
+  refresh_logging:
+    name: "08 · Journaux — Journal des actualisations des photos"
+    description: "disabled : aucun résumé ; changes_only : journaliser les ajouts ou suppressions ; always : journaliser chaque actualisation réussie. Les journaux de démarrage et d’erreur sont conservés."
+  local_http_logging:
+    name: "08 · Journaux — Journaliser les réceptions HTTP locales"
+    description: Afficher les valeurs validées reçues et leur traitement dans le journal. Les erreurs et expirations restent journalisées même si désactivé.
 network:
   8098/tcp: Diaporama HTTP local (clé d’accès requise).

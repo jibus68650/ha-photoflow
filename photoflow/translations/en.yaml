@@ -1,72 +1,91 @@
 configuration:
   photo_dir:
-    name: Photo directory
+    name: "01 · General — Photo directory"
     description: Subdirectory of /media containing the photos.
   access_key:
-    name: Access key
+    name: "01 · General — Access key"
     description: 'Required: 16–128 letters, digits, hyphens or underscores. Use a
       unique random key.'
+  language:
+    name: "01 · General — Display language"
+    description: French (fr) or English (en) for date, weather and status messages.
   display_seconds:
-    name: Display duration (s)
+    name: "02 · Slideshow — Display duration (s)"
     description: Display time per slide, 5–300 seconds.
   fade_seconds:
-    name: Crossfade duration (s)
+    name: "02 · Slideshow — Crossfade duration (s)"
     description: 0–5 seconds, capped at half the display duration.
   refresh_seconds:
-    name: Photo list refresh (s)
+    name: "02 · Slideshow — Photo list refresh (s)"
     description: Rescan the photo folder every 30–3600 seconds.
-  show_date_time:
-    name: Show date and time
-    description: Show the date and time together.
-  time_format:
-    name: Time format
-    description: Choose 12h (5:30 PM) or 24h (17:30). Only used when Show date and time is enabled.
-  date_time_size:
-    name: Date, time and weather size
-    description: Small (75%), medium (100%, original), or big (140%). Only applied when Show date and time is enabled. Weather alone retains medium size.
   crop_to_fill:
-    name: Fill the screen
+    name: "02 · Slideshow — Fill the screen"
     description: Crop images to fill their area without stretching.
   enable_zoom:
-    name: Enable zoom
+    name: "03 · Motion — Enable zoom"
     description: Enable random progressive zoom-in and zoom-out.
-  enable_tilt:
-    name: Enable pan
-    description: Enable horizontal and vertical pan, not rotation.
   zoom_percent:
-    name: Zoom amplitude (%)
+    name: "03 · Motion — Zoom amplitude (%)"
     description: Zoom amplitude from 0 to 100%. Zero disables zoom.
+  enable_tilt:
+    name: "03 · Motion — Enable pan"
+    description: Enable horizontal and vertical pan, not rotation.
   pan_horizontal_percent:
-    name: Horizontal pan distance (%)
+    name: "03 · Motion — Horizontal pan distance (%)"
     description: Total horizontal travel, 0–100% of the photo area width.
   pan_vertical_percent:
-    name: Vertical pan distance (%)
+    name: "03 · Motion — Vertical pan distance (%)"
     description: Total vertical travel, 0–100% of the photo area height.
+  show_date_time:
+    name: "04 · Date and time — Show date and time"
+    description: Show the date and time together.
+  time_format:
+    name: "04 · Date and time — Time format"
+    description: Choose 12h (5:30 PM) or 24h (17:30). Only used when Show date and time is enabled.
+  date_time_size:
+    name: "04 · Date and time — Date, time and weather size"
+    description: Small (75%), medium (100%, original), or big (140%). Only applied when Show date and time is enabled. Weather alone retains medium size.
+  date_time_position:
+    name: "04 · Date and time — Date, time and weather position"
+    description: "Choose top_left (top left), top_right (top right), bottom_left (original), bottom_right (bottom right), or center. Also applies to weather alone."
   show_weather:
-    name: Show weather
-    description: Enable Open-Meteo. When off, no external weather or location requests
-      are made.
-  weather_city:
-    name: Weather city or postal code
-    description: Required when weather is enabled.
-  weather_country:
-    name: Weather country code
-    description: Two-letter country code (FR, DE, US, etc.). Required when weather
-      is enabled.
+    name: "05 · Weather – general — Show weather or temperature"
+    description: Enable the selected source. When off, no external weather requests or HTTP reception.
+  weather_source:
+    name: "05 · Weather – general — Weather and temperature source"
+    description: Open-Meteo or readings received over local HTTP.
   weather_unit:
-    name: Temperature unit
+    name: "05 · Weather – general — Temperature unit"
     description: Choose Celsius or Fahrenheit.
+  weather_show_description:
+    name: "05 · Weather – general — Show weather description"
+    description: Show textual weather conditions.
+  weather_city:
+    name: "06 · Open-Meteo — Weather city or postal code"
+    description: Required only with Open-Meteo.
+  weather_country:
+    name: "06 · Open-Meteo — Weather country code"
+    description: Two-letter country code, required only with Open-Meteo.
   weather_refresh_minutes:
-    name: Weather refresh (min)
+    name: "06 · Open-Meteo — Weather refresh (min)"
     description: Shared server cache refresh interval, 15–180 minutes.
   weather_show_location:
-    name: Show weather location
-    description: Show the resolved location label.
-  weather_show_description:
-    name: Show weather description
-    description: Show textual weather conditions.
-  language:
-    name: Display language
-    description: French (fr) or English (en) for date, weather and status messages.
+    name: "06 · Open-Meteo — Show weather location"
+    description: Show the resolved Open-Meteo location only.
+  local_temperature_key:
+    name: "07 · Local HTTP — Local HTTP receive key"
+    description: Separate random key of 16 to 128 characters. Required in local HTTP mode.
+  local_expiry_minutes:
+    name: "07 · Local HTTP — Local data expiry (min)"
+    description: Hide temperature and conditions independently after this time without a reading.
+  local_show_conditions:
+    name: "07 · Local HTTP — Show local weather conditions"
+    description: Optional in local HTTP mode. Shows the HA condition icon without replacing measured temperature.
+  refresh_logging:
+    name: "08 · Logs — Photo refresh logging"
+    description: "Disabled: no refresh summaries; changes_only: log additions or removals; always: log every successful refresh. Startup and error logs are unaffected."
+  local_http_logging:
+    name: "08 · Logs — Log local HTTP receptions"
+    description: Log validated received readings and their handling. Errors and expirations are logged even when disabled.
 network:
   8098/tcp: Direct local HTTP slideshow (access key required).

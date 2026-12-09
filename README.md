@@ -1,6 +1,6 @@
 # PhotoFlow
 
-[![Version](https://img.shields.io/badge/version-1.3.2-blue)](photoflow/CHANGELOG.md) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.3.7-blue)](photoflow/CHANGELOG.md) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 [![Add to Home Assistant](https://img.shields.io/badge/Add_to_Home_Assistant-03A9F4?style=for-the-badge&logo=homeassistant&logoColor=white)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjibus68650%2Fha-photoflow)
 
@@ -147,11 +147,11 @@ Save configuration changes, restart the app and reload the slideshow to apply th
 
 Weather is disabled by default. **When `show_weather: false`, no external weather requests, geocoding requests or weather worker are started.** No weather icon is downloaded from an external service. Enabling weather is independent of `show_date_time`; either, both or neither can be displayed. If neither is shown, the dark overlay is removed. The `date_time_size` option remains visible in the standard configuration form but has no effect when `show_date_time` is false. Weather alone keeps its original medium size; the weather attribution remains readable at its original size in all modes.
 
-Example for Lapoutroie, France:
+Example for Paris, France:
 
 ```yaml
 show_weather: true
-weather_city: Lapoutroie
+weather_city: Paris
 weather_country: FR
 weather_unit: celsius
 weather_refresh_minutes: 30
@@ -212,3 +212,7 @@ Back up the current app configuration and key. If installing from GitHub after u
 PhotoFlow is distributed under the [MIT license](LICENSE). Weather and location data have their own licensing and usage terms as described above. PhotoFlow is an independent community project, not affiliated with Google, Samsung, Fully Kiosk or Home Assistant. Google TV Ambient Mode is a design inspiration only.
 
 See the [changelog](photoflow/CHANGELOG.md) for version history. For issues, use the repository's Issues tab and include the version, architecture and relevant logs, with all keys and personal information removed.
+
+## New in 1.3.7
+
+Eight numbered configuration categories, five overlay positions, photo refresh logging and optional local HTTP temperature and weather conditions. See the [local HTTP setup and generic Home Assistant YAML examples](examples/README.md) and [full documentation](photoflow/DOCS.md). Local HTTP mode requires no Home Assistant API token and makes no direct external weather requests.

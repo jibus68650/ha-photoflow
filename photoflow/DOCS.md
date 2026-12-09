@@ -98,11 +98,11 @@ Save configuration changes, restart the app and reload the slideshow to apply th
 
 Weather is disabled by default. **When `show_weather: false`, no external weather requests, geocoding requests or weather worker are started.** No weather icon is downloaded from an external service. Enabling weather is independent of `show_date_time`; either, both or neither can be displayed. If neither is shown, the dark overlay is removed. The `date_time_size` option remains visible in the standard configuration form but has no effect when `show_date_time` is false. Weather alone keeps its original medium size; the weather attribution remains readable at its original size in all modes.
 
-Example for Lapoutroie, France:
+Example for Paris, France:
 
 ```yaml
 show_weather: true
-weather_city: Lapoutroie
+weather_city: Paris
 weather_country: FR
 weather_unit: celsius
 weather_refresh_minutes: 30
@@ -257,11 +257,11 @@ Enregistrer les modifications, redémarrer l’application et recharger le diapo
 
 La météo est désactivée par défaut. **Lorsque `show_weather: false`, aucune requête météo ou de géocodage externe n’est effectuée et aucun processus d’actualisation météo n’est lancé.** Aucune icône météo n’est téléchargée depuis un service externe. La météo est indépendante de `show_date_time` : afficher l’une, les deux ou aucune. Si les deux sont désactivées, le dégradé sombre disparaît. Le réglage `date_time_size` reste visible dans le formulaire standard de configuration, mais est ignoré lorsque `show_date_time` est désactivé. La météo seule garde sa taille medium ; la mention de la source météo conserve sa taille d’origine dans tous les modes.
 
-Exemple pour Lapoutroie, France :
+Exemple pour Paris, France :
 
 ```yaml
 show_weather: true
-weather_city: Lapoutroie
+weather_city: Paris
 weather_country: FR
 weather_unit: celsius
 weather_refresh_minutes: 30
@@ -316,4 +316,46 @@ Sauvegarder la configuration et la clé actuelles. Lors de l’installation depu
 | Météo absente | Activer la météo, renseigner ville/code postal et pays, vérifier Internet et le lieu trouvé dans les journaux. |
 | Photos lentes | Taille des originaux, réseau NAS et ressources de la tablette. |
 | Anciens réglages toujours visibles | Enregistrer, redémarrer PhotoFlow et recharger la page. |
+
+
+
+## PhotoFlow 1.3.7 — Local HTTP and configuration / HTTP local et configuration
+
+The native configuration form uses eight numbered categories: General, Slideshow, Motion, Date and time, Weather – general, Open-Meteo, Local HTTP, Logs. Existing option keys and values are unchanged. Category prefixes are labels, not collapsible panels.
+
+Le formulaire natif regroupe les paramètres en huit catégories numérotées. Les clés et les valeurs existantes sont conservées. Les catégories ne sont pas des panneaux repliables.
+
+| Option | Default | Description / Description |
+|---|---|---|
+| `refresh_logging` | `changes_only` | `disabled`, `changes_only`, `always`: photo refresh summaries / Résumés des actualisations. |
+| `date_time_position` | `bottom_left` | `top_left`, `top_right`, `bottom_left`, `bottom_right`, `center`. |
+| `weather_source` | `open_meteo` | Select `local_http` for readings pushed by HA / Sélectionner `local_http` pour les données envoyées par HA. |
+| `local_temperature_key` | empty | Separate random 16–128 character key / Clé aléatoire distincte de 16 à 128 caractères. |
+| `local_expiry_minutes` | 15 | Independent expiration, 1–1440 minutes / Expiration indépendante. |
+| `local_show_conditions` | false | Optional HA weather condition / Conditions météo HA facultatives. |
+| `local_http_logging` | false | Log validated HTTP receptions / Journaliser les réceptions HTTP validées. |
+
+### Local HTTP setup / Configuration HTTP locale
+
+```yaml
+show_weather: true
+weather_source: local_http
+local_temperature_key: REPLACE_WITH_A_SEPARATE_RANDOM_KEY
+local_expiry_minutes: 15
+local_show_conditions: true
+local_http_logging: true
+weather_show_description: false
+```
+
+See the generic YAML examples and bilingual instructions in the repository's `examples/` folder. Enable Home Assistant packages if needed, replace `sensor.example_temperature` and `weather.example` with your own entities and merge the two example secrets into your existing secrets.yaml. Save, validate HA configuration, restart HA and PhotoFlow, then reload the slideshow.
+
+Consulter les exemples YAML génériques et la procédure bilingue dans le dossier `examples/` du dépôt. Activer les packages Home Assistant si nécessaire, remplacer les deux entités génériques et fusionner les secrets d’exemple dans secrets.yaml. Vérifier la configuration, redémarrer HA et PhotoFlow puis recharger le diaporama.
+
+POST `/api/temperature` on port 8098 with `Authorization: Bearer <local_temperature_key>` and `Content-Type: application/json`. Example bodies: `{"temperature":4.2,"unit":"°C"}` and `{"condition":"rainy","is_day":false}`. Temperature and weather conditions expire independently. Missing fields are unchanged; null clears the corresponding field. The weather entity never replaces measured temperature. Local mode has no direct Open-Meteo requests or attribution. The receive key is not a HA or slideshow credential. HTTP is unencrypted: use only on a trusted LAN; never expose the port to the internet.
+
+La température et les conditions expirent séparément. Un champ omis reste inchangé, null efface la valeur correspondante. La température mesurée n’est jamais remplacée par celle de l’entité météo. Aucune requête Open-Meteo directe ni attribution Open-Meteo en mode local. HTTP non chiffré : réseau local de confiance uniquement.
+
+For diagnostics, enable `local_http_logging`, restart PhotoFlow and run the automations manually. Validated values are logged, never keys or raw payloads. Errors and expirations are always logged. HTTP 401 means incorrect authorization; 400 invalid payload; 404 disabled receiver or incorrect URL.
+
+Pour le diagnostic, activer `local_http_logging`, redémarrer PhotoFlow et exécuter manuellement les automatisations. Les valeurs validées sont journalisées, jamais les clés ni les corps bruts. Les erreurs et expirations sont toujours journalisées.
 

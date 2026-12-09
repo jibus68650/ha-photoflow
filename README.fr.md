@@ -1,6 +1,6 @@
 # PhotoFlow
 
-[![Version](https://img.shields.io/badge/version-1.3.2-blue)](photoflow/CHANGELOG.md) [![Licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.3.7-blue)](photoflow/CHANGELOG.md) [![Licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 [![Ajouter PhotoFlow à Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fjibus68650%2Fha-photoflow)
 
@@ -147,11 +147,11 @@ Enregistrer les modifications, redémarrer l’application et recharger le diapo
 
 La météo est désactivée par défaut. **Lorsque `show_weather: false`, aucune requête météo ou de géocodage externe n’est effectuée et aucun processus d’actualisation météo n’est lancé.** Aucune icône météo n’est téléchargée depuis un service externe. La météo est indépendante de `show_date_time` : afficher l’une, les deux ou aucune. Si les deux sont désactivées, le dégradé sombre disparaît. Le réglage `date_time_size` reste visible dans le formulaire standard de configuration, mais est ignoré lorsque `show_date_time` est désactivé. La météo seule garde sa taille medium ; la mention de la source météo conserve sa taille d’origine dans tous les modes.
 
-Exemple pour Lapoutroie, France :
+Exemple pour Paris, France :
 
 ```yaml
 show_weather: true
-weather_city: Lapoutroie
+weather_city: Paris
 weather_country: FR
 weather_unit: celsius
 weather_refresh_minutes: 30
@@ -212,3 +212,7 @@ Sauvegarder la configuration et la clé actuelles. Lors de l’installation depu
 PhotoFlow est distribué sous [licence MIT](LICENSE). Les données météo et géographiques conservent leurs propres licences et conditions d’utilisation. PhotoFlow est un projet communautaire indépendant, sans affiliation avec Google, Samsung, Fully Kiosk ou Home Assistant. Le mode ambiant de Google TV constitue uniquement une inspiration visuelle.
 
 Consulter l’[historique des versions](photoflow/CHANGELOG.md). Pour signaler un problème, utiliser l’onglet Issues du dépôt et indiquer la version, l’architecture et les journaux utiles en masquant les clés et informations personnelles.
+
+## Nouveautés de la 1.3.7
+
+Huit catégories de configuration, cinq positions d’affichage, journal des actualisations et température HTTP locale avec conditions météo facultatives. Voir [la procédure et les exemples YAML génériques](examples/README.md) et [la documentation complète](photoflow/DOCS.md). Aucun jeton API Home Assistant ni requête météo externe directe en mode HTTP local.

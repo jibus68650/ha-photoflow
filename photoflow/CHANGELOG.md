@@ -1,5 +1,30 @@
 # Changelog / Historique
 
+## 1.3.7
+
+- Organize native configuration into eight consecutive categories using numbered bilingual labels. Keep all existing option keys, defaults and validation unchanged. No runtime or automation changes. Categories are labels, not collapsible panels.
+- Réorganisation de la configuration native en huit catégories consécutives avec libellés bilingues numérotés. Clés, valeurs par défaut et validation inchangées. Aucun changement du serveur, de l’affichage ou des automatisations. Catégories sous forme de libellés, non de panneaux repliables.
+
+## 1.3.6
+
+- Optional English logging of validated HTTP readings, display conversions, clears and ignored weather conditions. Always log receiver errors and one warning per expired reading, without logging credentials or raw payloads. Existing HA automations unchanged.
+- Journal anglais facultatif des données HTTP validées, conversions, effacements et conditions ignorées. Erreurs et expirations (une fois par valeur) toujours journalisées, sans clé ni corps brut. Automatisations HA inchangées.
+
+## 1.3.5
+
+- Add a local HTTP temperature source with a separate authenticated receive key, decimal temperature, optional HA weather state and independent cache expiry. No direct external requests or Open-Meteo attribution in local mode. Include two HA example packages and bilingual setup instructions. Preserve all 1.3.4 features and default Open-Meteo behavior.
+- Ajout de la température HTTP locale avec clé de réception distincte, décimales, état météo HA facultatif et expiration indépendante. Aucune requête externe directe ni attribution Open-Meteo en mode local. Deux paquets HA et documentation bilingue. Fonctionnalités 1.3.4 et comportement Open-Meteo par défaut conservés.
+
+## 1.3.4
+
+- Add five configurable overlay positions: top left, top right, bottom left (default and original), bottom right and center. Adjust the dark gradient and alignment, including weather-only mode. Existing size and time format settings remain unchanged.
+- Ajout de cinq positions pour le bloc heure, date et météo : haut gauche, haut droite, bas gauche (position d’origine et par défaut), bas droite et centre. Dégradé et alignement adaptés, y compris pour la météo seule. Tailles et formats horaires inchangés.
+
+## 1.3.3
+
+- Add configurable photo library refresh summaries in English (`disabled`, `changes_only` by default, `always`). Report total photos and added/removed paths, including simultaneous changes. Reuse existing scans, retain the last successful snapshot on errors, and keep startup/error logging enabled. Update bilingual configuration labels and documentation.
+- Ajout des résumés d’actualisation en anglais (`disabled`, `changes_only` par défaut, `always`). Nombre total de photos, ajouts et suppressions, y compris simultanés. Réutilisation des parcours existants, conservation du dernier état valide en cas d’erreur et maintien des journaux de démarrage et d’erreur. Documentation et libellés bilingues actualisés.
+
 ## 1.3.2
 
 - Add a configurable 12-hour or 24-hour clock. Defaults to 24h for compatibility; ignored when the clock is hidden. Uses the displaying device’s local time and requires no network requests. Update English and French configuration labels and documentation.

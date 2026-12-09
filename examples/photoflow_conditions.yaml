@@ -1,0 +1,32 @@
+# OPTIONAL package: /config/packages/photoflow_conditions.yaml
+# Replace weather.example with your own weather entity (all occurrences).
+# Enable local_show_conditions in PhotoFlow before installing this package.
+rest_command:
+  photoflow_conditions:
+    url: !secret photoflow_http_url
+    method: POST
+    headers:
+      authorization: !secret photoflow_http_authorization
+    content_type: application/json
+    timeout: 10
+    payload: >-
+      {{ {'condition': condition if condition in ['clear-night','cloudy','exceptional','fog','hail','lightning','lightning-rainy','partlycloudy','pouring','rainy','snowy','snowy-rainy','sunny','windy','windy-variant'] else none, 'is_day': (day_state == 'above_horizon') if day_state in ['above_horizon','below_horizon'] else none} | to_json }}
+
+automation:
+  - id: photoflow_local_conditions
+    alias: "PhotoFlow - Conditions météo locales"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: weather.example
+      - trigger: state
+        entity_id: sun.sun
+      - trigger: time_pattern
+        minutes: "/5"
+      - trigger: homeassistant
+        event: start
+    actions:
+      - action: rest_command.photoflow_conditions
+        data:
+          condition: "{{ states('weather.example') }}"
+          day_state: "{{ states('sun.sun') }}"

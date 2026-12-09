@@ -1,0 +1,31 @@
+# Home Assistant package: /config/packages/photoflow_temperature.yaml
+# Replace sensor.example_temperature with your own temperature sensor (all occurrences).
+rest_command:
+  photoflow_temperature:
+    url: !secret photoflow_http_url
+    method: POST
+    headers:
+      authorization: !secret photoflow_http_authorization
+    content_type: application/json
+    timeout: 10
+    payload: >-
+      {{ {'temperature': temperature | float if is_number(temperature) else none, 'unit': unit} | to_json }}
+
+automation:
+  - id: photoflow_local_temperature
+    alias: "PhotoFlow - Température locale"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: sensor.example_temperature
+      - trigger: time_pattern
+        minutes: "/5"
+      - trigger: homeassistant
+        event: start
+    actions:
+      - action: rest_command.photoflow_temperature
+        data:
+          temperature: >-
+            {% set value = states('sensor.example_temperature') %}
+            {{ value | float if is_number(value) else none }}
+          unit: "{{ state_attr('sensor.example_temperature', 'unit_of_measurement') or '°C' }}"
