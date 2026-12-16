@@ -45,13 +45,24 @@ The project user reported successful operation of the local slideshow on a **Sam
 
 ```mermaid
 flowchart LR
-    A[Local photos or NAS] --> B[Home Assistant media storage]
-    B --> C[PhotoFlow HTTP server]
-    C --> D[Browser / Fully Kiosk]
-    E[Open-Meteo] -. optional weather .-> C
+    subgraph HA["Home Assistant"]
+        MEDIA["Media storage<br/>local folder or NAS mount"]
+        AUTO["Optional HA automations"]
+        INGRESS["Ingress proxy"]
+    end
+    APP["PhotoFlow server<br/>read-only photo access"]
+    BROWSER["Browser / Fully Kiosk"]
+    OWM["Open-Meteo<br/>geocoding + forecast"]
+    MEDIA -->|"read original photos"| APP
+    BROWSER -->|"GET direct URL<br/>port 8098 + slideshow key"| APP
+    BROWSER -->|"GET via authenticated Ingress"| INGRESS
+    INGRESS -->|"internal port 8099"| APP
+    APP -->|"photo list, images and display data"| BROWSER
+    AUTO -.->|"optional POST /api/temperature<br/>port 8098 + separate Bearer key"| APP
+    APP <-->|"only when Open-Meteo is selected"| OWM
 ```
 
-The server lists and serves original files from a read-only media directory. The browser handles random playback, orientation detection, portrait pairing, cropping, zoom, pan, fades and clock rendering. This avoids image processing on the server; network traffic and browser memory still depend on the original image sizes.
+Home Assistant mounts the media directory read-only inside PhotoFlow. The server lists and serves original files; the browser handles slideshow playback, orientation detection, portrait pairing, cropping, animation, fades and clock rendering. The interface is available through authenticated Ingress (internal port 8099) or directly on port 8098 with the slideshow key. The browser handles random playback, orientation detection, portrait pairing, cropping, zoom, pan, fades and clock rendering. This avoids image processing on the server; network traffic and browser memory still depend on the original image sizes.
 
 ## Requirements
 
@@ -86,29 +97,36 @@ Choose your own random key with 16–128 characters using letters, numbers, hyph
 ## Configuration
 
 | Option | Default | Description |
-|---|---|---|
-| `photo_dir` | `/media/DIAPORAMA` | Subdirectory of /media containing the photos. |
-| `access_key` | empty | Required: 16–128 letters, digits, hyphens or underscores. Use a unique random key. |
-| `display_seconds` | `15` | Display time per slide, 5–300 seconds. |
-| `fade_seconds` | `2` | 0–5 seconds, capped at half the display duration. |
-| `refresh_seconds` | `300` | Rescan the photo folder every 30–3600 seconds. |
-| `show_date_time` | true | Show the date and time together. |
-| `time_format` | `24h` | `12h` (5:30 PM) or `24h` (17:30). Uses the device’s local time zone, independently of its system time-format setting. Only effective when `show_date_time` is true. |
-| `date_time_size` | `medium` | `small` (75%), `medium` (100%, original) or `big` (140%). Applies to date, time and enabled weather only while `show_date_time` is true. Weather alone retains medium size. |
-| `crop_to_fill` | true | Crop images to fill their area without stretching. |
-| `enable_zoom` | true | Enable random progressive zoom-in and zoom-out. |
-| `enable_tilt` | true | Enable horizontal and vertical pan, not rotation. |
-| `zoom_percent` | `12` | Zoom amplitude from 0 to 100%. Zero disables zoom. |
-| `pan_horizontal_percent` | `10` | Total horizontal travel, 0–100% of the photo area width. |
-| `pan_vertical_percent` | `10` | Total vertical travel, 0–100% of the photo area height. |
-| `show_weather` | false | Enable Open-Meteo. When off, no external weather or location requests are made. |
-| `weather_city` | empty | Required when weather is enabled. |
-| `weather_country` | empty | Two-letter country code (FR, DE, US, etc.). Required when weather is enabled. |
-| `weather_unit` | `celsius` | Choose Celsius or Fahrenheit. |
-| `weather_refresh_minutes` | `30` | Shared server cache refresh interval, 15–180 minutes. |
-| `weather_show_location` | false | Show the resolved location label. |
-| `weather_show_description` | false | Show textual weather conditions. |
-| `language` | `fr` | French (fr) or English (en) for date, weather and status messages. |
+|---|---:|---|
+| `photo_dir` | `/media/DIAPORAMA` | Photo folder. Must be a subdirectory of `/media`. |
+| `access_key` | empty | Required at startup: 16–128 characters using letters, digits, `_` or `-`. Protects direct slideshow URLs. |
+| `language` | `fr` | Interface language for date, weather descriptions and status messages: `fr` or `en`. |
+| `display_seconds` | `15` | Time per slide, 5–300 seconds. |
+| `fade_seconds` | `2` | Crossfade duration, 0–5 seconds; runtime value is capped at half the slide duration. |
+| `refresh_seconds` | `300` | Photo-library rescan interval, 30–3600 seconds. |
+| `crop_to_fill` | `true` | Fill the photo area by cropping, without stretching. |
+| `enable_zoom` | `true` | Enable random progressive zoom-in/zoom-out motion. |
+| `zoom_percent` | `12` | Zoom amplitude, 0–100%. Zero disables zoom. |
+| `enable_tilt` | `true` | Enable horizontal and vertical pan (the legacy option name does not mean rotation). |
+| `pan_horizontal_percent` | `10` | Total horizontal travel as a percentage of the photo area's width, 0–100%. |
+| `pan_vertical_percent` | `10` | Total vertical travel as a percentage of the photo area's height, 0–100%. |
+| `show_date_time` | `true` | Show or hide the date and clock. Weather display is independent of this option. |
+| `time_format` | `24h` | `12h` or `24h`; uses the browser device's local time zone. |
+| `date_time_size` | `medium` | `small` (75%), `medium` (100%) or `big` (140%). Weather-only mode stays at medium. |
+| `date_time_position` | `bottom_left` | `top_left`, `top_right`, `bottom_left`, `bottom_right` or `center`. |
+| `show_weather` | `false` | Enable the selected weather source. When false, no weather receiver or external weather requests are active. |
+| `weather_source` | `open_meteo` | `open_meteo` or `local_http`; selects where PhotoFlow gets weather readings. |
+| `weather_unit` | `celsius` | Display unit: `celsius` or `fahrenheit`. Local HTTP temperatures are converted to this unit. |
+| `weather_show_description` | `false` | Show the textual weather condition when available. |
+| `weather_city` | empty | Open-Meteo only: city or postal code used for geocoding. |
+| `weather_country` | empty | Open-Meteo only: two-letter country code such as `FR`, `DE` or `US`. |
+| `weather_refresh_minutes` | `30` | Open-Meteo only: shared server refresh/cache interval, 15–180 minutes. |
+| `weather_show_location` | `false` | Open-Meteo only: show the resolved location label. |
+| `local_temperature_key` | empty | Local HTTP only: separate random key, 16–128 letters, digits, `_` or `-`; must differ from `access_key`. |
+| `local_expiry_minutes` | `15` | Local HTTP only: expiry time for each received reading, 1–1440 minutes. Temperature and condition timestamps expire independently. |
+| `local_show_conditions` | `false` | Local HTTP only: accept and display Home Assistant weather conditions as well as temperature. |
+| `refresh_logging` | `changes_only` | Photo scan logging: `disabled`, `changes_only` or `always`. |
+| `local_http_logging` | `false` | Local HTTP only: log validated received values. Authentication errors and expiry warnings are logged regardless. |
 
 ### Full YAML example
 
@@ -117,26 +135,33 @@ Replace the directory and access key before starting the app. The example key is
 ```yaml
 photo_dir: /media/DIAPORAMA
 access_key: REPLACE_WITH_YOUR_RANDOM_KEY
+language: fr
 display_seconds: 15
 fade_seconds: 2
 refresh_seconds: 300
+crop_to_fill: true
+enable_zoom: true
+zoom_percent: 12
+enable_tilt: true
+pan_horizontal_percent: 10
+pan_vertical_percent: 10
 show_date_time: true
 time_format: "24h"
 date_time_size: medium
-crop_to_fill: true
-enable_zoom: true
-enable_tilt: true
-zoom_percent: 12
-pan_horizontal_percent: 10
-pan_vertical_percent: 10
+date_time_position: bottom_left
 show_weather: false
+weather_source: open_meteo
+weather_unit: celsius
+weather_show_description: false
 weather_city: ""
 weather_country: ""
-weather_unit: celsius
 weather_refresh_minutes: 30
 weather_show_location: false
-weather_show_description: false
-language: en
+local_temperature_key: ""
+local_expiry_minutes: 15
+local_show_conditions: false
+refresh_logging: changes_only
+local_http_logging: false
 ```
 
 With `crop_to_fill: true`, cropping fills the screen without stretching; parts of the original photo may be outside the visible area. Pan uses extra scaling equal to the selected travel distance to avoid empty edges in fill mode. Each portrait can receive its own animation. Zero amplitude disables the corresponding motion. Without fill mode, motion may still crop an image and margins may remain. Browser reduced-motion preferences are respected.
@@ -164,6 +189,22 @@ When enabled, PhotoFlow resolves the chosen city or postal code and two-letter c
 
 [Open-Meteo](https://open-meteo.com/) provides weather data under CC BY 4.0, with locally mapped icons and rounded temperature; location data comes from [GeoNames](https://www.geonames.org/). Attribution appears in the weather overlay. The free API is for non-commercial use subject to its [terms and limits](https://open-meteo.com/en/terms); no API key is required for this use.
 
+### Local HTTP (Home Assistant)
+
+Select `weather_source: local_http` and keep `show_weather: true`. This mode makes no direct Open-Meteo or geocoding requests. Example settings:
+
+```yaml
+show_weather: true
+weather_source: local_http
+weather_unit: celsius
+local_temperature_key: REPLACE_WITH_A_SEPARATE_RANDOM_KEY
+local_expiry_minutes: 15
+local_show_conditions: true
+local_http_logging: true
+```
+
+`local_temperature_key` must be a random 16–128 character key, different from `access_key`. The receiver is available only on the direct HTTP listener at port 8098, at `POST /api/temperature`; it is never available through Ingress. Send `Content-Type: application/json` and `Authorization: Bearer YOUR_LOCAL_KEY`. Example bodies: `{"temperature":4.2,"unit":"°C"}` and `{"condition":"rainy","is_day":false}`. Both readings can be sent together; temperature and conditions expire independently. An omitted field is unchanged; explicit `null` clears that field. Accepted conditions are `clear-night`, `cloudy`, `exceptional`, `fog`, `hail`, `lightning`, `lightning-rainy`, `partlycloudy`, `pouring`, `rainy`, `snowy`, `snowy-rainy`, `sunny`, `windy` and `windy-variant`. HTTP is unencrypted: use only on a trusted LAN and never expose the port to the internet. See the [Home Assistant examples](examples/README.md).
+
 ## Fully Kiosk Browser setup
 
 First test the direct URL in a normal browser:
@@ -186,7 +227,7 @@ Remove old playlist entries. Verify that tapping the screen returns to Home Assi
 
 ## Home Assistant Web UI and security
 
-**Open Web UI** uses authenticated Home Assistant Ingress (internal port 8099, not exposed to the host), with an optional admin-only sidebar panel. Direct HTTP access on port 8098 always requires the key. It is not HTTPS: use it only on a trusted local network. Never forward port 8098 to the internet, share the URL publicly or commit actual credentials. Media is mounted read-only and the app does not edit or delete photos. If direct access is not needed, the host port can be left unpublished in the app network settings, where supported.
+**Open Web UI** uses authenticated Home Assistant Ingress (internal port 8099, not exposed to the host), with an optional admin-only sidebar panel. Direct slideshow URLs on port 8098 require `access_key`; the local weather POST endpoint uses the separate `local_temperature_key` in a Bearer header. It is not HTTPS: use it only on a trusted local network. Never forward port 8098 to the internet, share the URL publicly or commit actual credentials. Media is mounted read-only and the app does not edit or delete photos. If direct access is not needed, the host port can be left unpublished in the app network settings, where supported.
 
 ## Supported formats and limitations
 
@@ -203,7 +244,8 @@ Back up the current app configuration and key. If installing from GitHub after u
 | App fails to start | Check that `access_key` is valid and the photo path is a subdirectory of `/media`. Read the logs. |
 | No photos | Check NAS mount, media browser and supported file extensions. |
 | Direct URL fails | Check host IP, port mapping, key and that another app is not using 8098. |
-| Weather missing | Enable weather, provide city/postal code and country, check internet and location resolution in logs. |
+| Open-Meteo weather missing | Check `show_weather`, `weather_source`, city/postal code, country, internet and location resolution in logs. |
+| Local HTTP weather missing | Check `weather_source`, `local_temperature_key`, Bearer prefix, port 8098 and the Home Assistant automation trace. |
 | Images are slow | Original file size, NAS connection and tablet resources may be limiting factors. |
 | Old settings remain | Save, restart PhotoFlow and reload the page. |
 
