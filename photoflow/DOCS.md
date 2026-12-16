@@ -37,29 +37,36 @@ Choose your own random key with 16–128 characters using letters, numbers, hyph
 ## Configuration
 
 | Option | Default | Description |
-|---|---|---|
-| `photo_dir` | `/media/DIAPORAMA` | Subdirectory of /media containing the photos. |
-| `access_key` | empty | Required: 16–128 letters, digits, hyphens or underscores. Use a unique random key. |
-| `display_seconds` | `15` | Display time per slide, 5–300 seconds. |
-| `fade_seconds` | `2` | 0–5 seconds, capped at half the display duration. |
-| `refresh_seconds` | `300` | Rescan the photo folder every 30–3600 seconds. |
-| `show_date_time` | true | Show the date and time together. |
-| `time_format` | `24h` | `12h` (5:30 PM) or `24h` (17:30). Uses the device’s local time zone, independently of its system time-format setting. Only effective when `show_date_time` is true. |
-| `date_time_size` | `medium` | `small` (75%), `medium` (100%, original) or `big` (140%). Applies to date, time and enabled weather only while `show_date_time` is true. Weather alone retains medium size. |
-| `crop_to_fill` | true | Crop images to fill their area without stretching. |
-| `enable_zoom` | true | Enable random progressive zoom-in and zoom-out. |
-| `enable_tilt` | true | Enable horizontal and vertical pan, not rotation. |
-| `zoom_percent` | `12` | Zoom amplitude from 0 to 100%. Zero disables zoom. |
-| `pan_horizontal_percent` | `10` | Total horizontal travel, 0–100% of the photo area width. |
-| `pan_vertical_percent` | `10` | Total vertical travel, 0–100% of the photo area height. |
-| `show_weather` | false | Enable Open-Meteo. When off, no external weather or location requests are made. |
-| `weather_city` | empty | Required when weather is enabled. |
-| `weather_country` | empty | Two-letter country code (FR, DE, US, etc.). Required when weather is enabled. |
-| `weather_unit` | `celsius` | Choose Celsius or Fahrenheit. |
-| `weather_refresh_minutes` | `30` | Shared server cache refresh interval, 15–180 minutes. |
-| `weather_show_location` | false | Show the resolved location label. |
-| `weather_show_description` | false | Show textual weather conditions. |
-| `language` | `fr` | French (fr) or English (en) for date, weather and status messages. |
+|---|---:|---|
+| `photo_dir` | `/media/DIAPORAMA` | Photo folder. Must be a subdirectory of `/media`. |
+| `access_key` | empty | Required at startup: 16–128 characters using letters, digits, `_` or `-`. Protects direct slideshow URLs. |
+| `language` | `fr` | Interface language for date, weather descriptions and status messages: `fr` or `en`. |
+| `display_seconds` | `15` | Time per slide, 5–300 seconds. |
+| `fade_seconds` | `2` | Crossfade duration, 0–5 seconds; runtime value is capped at half the slide duration. |
+| `refresh_seconds` | `300` | Photo-library rescan interval, 30–3600 seconds. |
+| `crop_to_fill` | `true` | Fill the photo area by cropping, without stretching. |
+| `enable_zoom` | `true` | Enable random progressive zoom-in/zoom-out motion. |
+| `zoom_percent` | `12` | Zoom amplitude, 0–100%. Zero disables zoom. |
+| `enable_tilt` | `true` | Enable horizontal and vertical pan (the legacy option name does not mean rotation). |
+| `pan_horizontal_percent` | `10` | Total horizontal travel as a percentage of the photo area's width, 0–100%. |
+| `pan_vertical_percent` | `10` | Total vertical travel as a percentage of the photo area's height, 0–100%. |
+| `show_date_time` | `true` | Show or hide the date and clock. Weather display is independent of this option. |
+| `time_format` | `24h` | `12h` or `24h`; uses the browser device's local time zone. |
+| `date_time_size` | `medium` | `small` (75%), `medium` (100%) or `big` (140%). Weather-only mode stays at medium. |
+| `date_time_position` | `bottom_left` | `top_left`, `top_right`, `bottom_left`, `bottom_right` or `center`. |
+| `show_weather` | `false` | Enable the selected weather source. When false, no weather receiver or external weather requests are active. |
+| `weather_source` | `open_meteo` | `open_meteo` or `local_http`; selects where PhotoFlow gets weather readings. |
+| `weather_unit` | `celsius` | Display unit: `celsius` or `fahrenheit`. Local HTTP temperatures are converted to this unit. |
+| `weather_show_description` | `false` | Show the textual weather condition when available. |
+| `weather_city` | empty | Open-Meteo only: city or postal code used for geocoding. |
+| `weather_country` | empty | Open-Meteo only: two-letter country code such as `FR`, `DE` or `US`. |
+| `weather_refresh_minutes` | `30` | Open-Meteo only: shared server refresh/cache interval, 15–180 minutes. |
+| `weather_show_location` | `false` | Open-Meteo only: show the resolved location label. |
+| `local_temperature_key` | empty | Local HTTP only: separate random key, 16–128 letters, digits, `_` or `-`; must differ from `access_key`. |
+| `local_expiry_minutes` | `15` | Local HTTP only: expiry time for each received reading, 1–1440 minutes. Temperature and condition timestamps expire independently. |
+| `local_show_conditions` | `false` | Local HTTP only: accept and display Home Assistant weather conditions as well as temperature. |
+| `refresh_logging` | `changes_only` | Photo scan logging: `disabled`, `changes_only` or `always`. |
+| `local_http_logging` | `false` | Local HTTP only: log validated received values. Authentication errors and expiry warnings are logged regardless. |
 
 ### Full YAML example
 
@@ -68,26 +75,33 @@ Replace the directory and access key before starting the app. The example key is
 ```yaml
 photo_dir: /media/DIAPORAMA
 access_key: REPLACE_WITH_YOUR_RANDOM_KEY
+language: fr
 display_seconds: 15
 fade_seconds: 2
 refresh_seconds: 300
+crop_to_fill: true
+enable_zoom: true
+zoom_percent: 12
+enable_tilt: true
+pan_horizontal_percent: 10
+pan_vertical_percent: 10
 show_date_time: true
 time_format: "24h"
 date_time_size: medium
-crop_to_fill: true
-enable_zoom: true
-enable_tilt: true
-zoom_percent: 12
-pan_horizontal_percent: 10
-pan_vertical_percent: 10
+date_time_position: bottom_left
 show_weather: false
+weather_source: open_meteo
+weather_unit: celsius
+weather_show_description: false
 weather_city: ""
 weather_country: ""
-weather_unit: celsius
 weather_refresh_minutes: 30
 weather_show_location: false
-weather_show_description: false
-language: en
+local_temperature_key: ""
+local_expiry_minutes: 15
+local_show_conditions: false
+refresh_logging: changes_only
+local_http_logging: false
 ```
 
 With `crop_to_fill: true`, cropping fills the screen without stretching; parts of the original photo may be outside the visible area. Pan uses extra scaling equal to the selected travel distance to avoid empty edges in fill mode. Each portrait can receive its own animation. Zero amplitude disables the corresponding motion. Without fill mode, motion may still crop an image and margins may remain. Browser reduced-motion preferences are respected.
@@ -137,7 +151,7 @@ Remove old playlist entries. Verify that tapping the screen returns to Home Assi
 
 ## Home Assistant Web UI and security
 
-**Open Web UI** uses authenticated Home Assistant Ingress (internal port 8099, not exposed to the host), with an optional admin-only sidebar panel. Direct HTTP access on port 8098 always requires the key. It is not HTTPS: use it only on a trusted local network. Never forward port 8098 to the internet, share the URL publicly or commit actual credentials. Media is mounted read-only and the app does not edit or delete photos. If direct access is not needed, the host port can be left unpublished in the app network settings, where supported.
+**Open Web UI** uses authenticated Home Assistant Ingress (internal port 8099, not exposed to the host), with an optional admin-only sidebar panel. Direct slideshow URLs on port 8098 require `access_key`; the local weather POST endpoint uses the separate `local_temperature_key` in a Bearer header. It is not HTTPS: use it only on a trusted local network. Never forward port 8098 to the internet, share the URL publicly or commit actual credentials. Media is mounted read-only and the app does not edit or delete photos. If direct access is not needed, the host port can be left unpublished in the app network settings, where supported.
 
 ## Supported formats and limitations
 
@@ -196,29 +210,36 @@ Choisir une clé aléatoire personnelle de 16 à 128 caractères composée de le
 ## Configuration
 
 | Paramètre | Défaut | Description |
-|---|---|---|
-| `photo_dir` | `/media/DIAPORAMA` | Sous-dossier de /media contenant les photos. |
-| `access_key` | vide | Obligatoire : 16 à 128 lettres, chiffres, tirets ou underscores. Utiliser une clé aléatoire unique. |
-| `display_seconds` | `15` | Durée par diapositive, de 5 à 300 secondes. |
-| `fade_seconds` | `2` | De 0 à 5 secondes, limitée à la moitié de la durée d’affichage. |
-| `refresh_seconds` | `300` | Relire la liste des photos toutes les 30 à 3600 secondes. |
-| `show_date_time` | true | Afficher ensemble la date et l’heure. |
-| `time_format` | `24h` | `12h` (5:30 PM) ou `24h` (17:30). Utilise le fuseau horaire de l’appareil, indépendamment de son format horaire système. Actif uniquement si `show_date_time` est vrai. |
-| `date_time_size` | `medium` | `small` (75 %), `medium` (100 %, taille d’origine) ou `big` (140 %). S’applique à la date, à l’heure et à la météo activée uniquement lorsque `show_date_time` est vrai. La météo seule garde la taille medium. |
-| `crop_to_fill` | true | Recadrer les photos pour remplir leur zone sans les déformer. |
-| `enable_zoom` | true | Activer les zooms avant et arrière progressifs et aléatoires. |
-| `enable_tilt` | true | Activer les déplacements horizontaux et verticaux, sans rotation. |
-| `zoom_percent` | `12` | Amplitude de 0 à 100 %. Zéro désactive le zoom. |
-| `pan_horizontal_percent` | `10` | Distance totale, de 0 à 100 % de la largeur de la zone photo. |
-| `pan_vertical_percent` | `10` | Distance totale, de 0 à 100 % de la hauteur de la zone photo. |
-| `show_weather` | false | Activer Open-Meteo. Désactivé : aucune requête météo ou de géolocalisation externe. |
-| `weather_city` | vide | Obligatoire lorsque la météo est activée. |
-| `weather_country` | vide | Code pays à deux lettres (FR, DE, US…). Obligatoire si la météo est activée. |
-| `weather_unit` | `celsius` | Choisir Celsius ou Fahrenheit. |
-| `weather_refresh_minutes` | `30` | Intervalle de mise à jour du cache partagé, de 15 à 180 minutes. |
-| `weather_show_location` | false | Afficher le nom du lieu trouvé. |
-| `weather_show_description` | false | Afficher les conditions météorologiques sous forme de texte. |
-| `language` | `fr` | Français (fr) ou anglais (en) pour la date, la météo et les messages. |
+|---|---:|---|
+| `photo_dir` | `/media/DIAPORAMA` | Dossier photo. Doit être un sous-dossier de `/media`. |
+| `access_key` | vide | Obligatoire au démarrage : 16 à 128 caractères parmi lettres, chiffres, `_` et `-`. Protège les URL directes du diaporama. |
+| `language` | `fr` | Langue de l’interface, de la date, des descriptions météo et des messages : `fr` ou `en`. |
+| `display_seconds` | `15` | Durée d’affichage par photo, de 5 à 300 secondes. |
+| `fade_seconds` | `2` | Durée du fondu, de 0 à 5 secondes ; la valeur utilisée est limitée à la moitié de la durée d’affichage. |
+| `refresh_seconds` | `300` | Intervalle de nouvelle analyse du dossier photo, de 30 à 3600 secondes. |
+| `crop_to_fill` | `true` | Remplir la zone photo par recadrage, sans étirer l’image. |
+| `enable_zoom` | `true` | Activer les zooms progressifs avant/arrière aléatoires. |
+| `zoom_percent` | `12` | Amplitude du zoom, de 0 à 100 %. Zéro désactive le zoom. |
+| `enable_tilt` | `true` | Activer les déplacements panoramiques horizontaux et verticaux (le nom historique ne signifie pas une rotation). |
+| `pan_horizontal_percent` | `10` | Déplacement horizontal total en pourcentage de la largeur de la zone photo, de 0 à 100 %. |
+| `pan_vertical_percent` | `10` | Déplacement vertical total en pourcentage de la hauteur de la zone photo, de 0 à 100 %. |
+| `show_date_time` | `true` | Afficher ou masquer la date et l’horloge. La météo est indépendante de cette option. |
+| `time_format` | `24h` | `12h` ou `24h` ; utilise le fuseau horaire local de l’appareil affichant le navigateur. |
+| `date_time_size` | `medium` | `small` (75 %), `medium` (100 %) ou `big` (140 %). La météo seule reste en taille medium. |
+| `date_time_position` | `bottom_left` | `top_left`, `top_right`, `bottom_left`, `bottom_right` ou `center`. |
+| `show_weather` | `false` | Activer la source météo sélectionnée. À false, aucun récepteur météo ni aucune requête météo externe n’est actif. |
+| `weather_source` | `open_meteo` | `open_meteo` ou `local_http` ; définit la provenance des relevés météo. |
+| `weather_unit` | `celsius` | Unité d’affichage : `celsius` ou `fahrenheit`. Les températures HTTP locales sont converties dans cette unité. |
+| `weather_show_description` | `false` | Afficher le texte décrivant les conditions météo lorsqu’il est disponible. |
+| `weather_city` | vide | Open-Meteo uniquement : ville ou code postal utilisé pour le géocodage. |
+| `weather_country` | vide | Open-Meteo uniquement : code pays à deux lettres, par exemple `FR`, `DE` ou `US`. |
+| `weather_refresh_minutes` | `30` | Open-Meteo uniquement : intervalle partagé d’actualisation/cache, de 15 à 180 minutes. |
+| `weather_show_location` | `false` | Open-Meteo uniquement : afficher le nom du lieu résolu. |
+| `local_temperature_key` | vide | HTTP local uniquement : clé aléatoire distincte, de 16 à 128 lettres, chiffres, `_` ou `-` ; différente de `access_key`. |
+| `local_expiry_minutes` | `15` | HTTP local uniquement : durée avant expiration de chaque relevé, de 1 à 1440 minutes. Température et conditions expirent indépendamment. |
+| `local_show_conditions` | `false` | HTTP local uniquement : accepter et afficher les conditions météo Home Assistant en plus de la température. |
+| `refresh_logging` | `changes_only` | Journal des analyses photo : `disabled`, `changes_only` ou `always`. |
+| `local_http_logging` | `false` | HTTP local uniquement : journaliser les valeurs reçues et validées. Les erreurs d’authentification et avertissements d’expiration sont toujours journalisés. |
 
 ### Exemple YAML complet
 
@@ -227,26 +248,33 @@ Remplacer le chemin et la clé d’accès avant le démarrage. La clé ci-dessou
 ```yaml
 photo_dir: /media/DIAPORAMA
 access_key: REPLACE_WITH_YOUR_RANDOM_KEY
+language: fr
 display_seconds: 15
 fade_seconds: 2
 refresh_seconds: 300
+crop_to_fill: true
+enable_zoom: true
+zoom_percent: 12
+enable_tilt: true
+pan_horizontal_percent: 10
+pan_vertical_percent: 10
 show_date_time: true
 time_format: "24h"
 date_time_size: medium
-crop_to_fill: true
-enable_zoom: true
-enable_tilt: true
-zoom_percent: 12
-pan_horizontal_percent: 10
-pan_vertical_percent: 10
+date_time_position: bottom_left
 show_weather: false
+weather_source: open_meteo
+weather_unit: celsius
+weather_show_description: false
 weather_city: ""
 weather_country: ""
-weather_unit: celsius
 weather_refresh_minutes: 30
 weather_show_location: false
-weather_show_description: false
-language: fr
+local_temperature_key: ""
+local_expiry_minutes: 15
+local_show_conditions: false
+refresh_logging: changes_only
+local_http_logging: false
 ```
 
 Avec `crop_to_fill: true`, le recadrage remplit l’écran sans déformer la photo ; une partie de l’original peut être hors du cadre. Pendant les déplacements, un agrandissement compensatoire correspondant à la distance choisie évite les bordures vides en mode recadré. Chaque portrait peut recevoir sa propre animation. Une amplitude nulle désactive le mouvement correspondant. Sans recadrage, les animations peuvent néanmoins recadrer les photos et des marges restent possibles. La préférence de réduction des mouvements du navigateur est respectée.
@@ -296,7 +324,7 @@ Supprimer les anciennes entrées de la playlist. Vérifier le retour à Home Ass
 
 ## Interface Web Home Assistant et sécurité
 
-Le bouton **Ouvrir l’interface utilisateur Web** utilise Ingress et l’authentification Home Assistant (port interne 8099 non publié sur l’hôte), avec un panneau latéral facultatif réservé aux administrateurs. L’accès direct sur 8098 exige toujours la clé. Cet accès HTTP n’est pas chiffré : le réserver à un réseau local de confiance. Ne jamais exposer le port 8098 sur Internet, publier l’URL ou enregistrer de véritables identifiants dans Git. Le stockage média est monté en lecture seule ; PhotoFlow ne modifie ni ne supprime les photos. Si l’accès direct est inutile, le port hôte peut rester non publié dans les paramètres réseau de l’application lorsque cette possibilité existe.
+Le bouton **Ouvrir l’interface utilisateur Web** utilise Ingress et l’authentification Home Assistant (port interne 8099 non publié sur l’hôte), avec un panneau latéral facultatif réservé aux administrateurs. Les URL directes du diaporama sur 8098 exigent `access_key` ; le point d’accès POST de la météo locale utilise `local_temperature_key` dans un en-tête Bearer distinct. Cet accès HTTP n’est pas chiffré : le réserver à un réseau local de confiance. Ne jamais exposer le port 8098 sur Internet, publier l’URL ou enregistrer de véritables identifiants dans Git. Le stockage média est monté en lecture seule ; PhotoFlow ne modifie ni ne supprime les photos. Si l’accès direct est inutile, le port hôte peut rester non publié dans les paramètres réseau de l’application lorsque cette possibilité existe.
 
 ## Formats et limites
 
@@ -321,9 +349,9 @@ Sauvegarder la configuration et la clé actuelles. Lors de l’installation depu
 
 ## PhotoFlow 1.3.7 — Local HTTP and configuration / HTTP local et configuration
 
-The native configuration form uses eight numbered categories: General, Slideshow, Motion, Date and time, Weather – general, Open-Meteo, Local HTTP, Logs. Existing option keys and values are unchanged. Category prefixes are labels, not collapsible panels.
+The native configuration form uses eight numbered categories: General, Slideshow, Motion, Date and time, Weather – general, Open-Meteo, Local HTTP, Logs. Existing option keys and values are unchanged. Category prefixes are labels, not collapsible panels. `weather_source` selects either Open-Meteo or the local HTTP receiver; all local HTTP options are inactive unless `show_weather: true` and `weather_source: local_http`.
 
-Le formulaire natif regroupe les paramètres en huit catégories numérotées. Les clés et les valeurs existantes sont conservées. Les catégories ne sont pas des panneaux repliables.
+Le formulaire natif regroupe les paramètres en huit catégories numérotées. Les clés et les valeurs existantes sont conservées. Les catégories ne sont pas des panneaux repliables. `weather_source` sélectionne Open-Meteo ou le récepteur HTTP local ; les options HTTP locales ne sont actives que si `show_weather: true` et `weather_source: local_http`.
 
 | Option | Default | Description / Description |
 |---|---|---|
@@ -351,7 +379,7 @@ See the generic YAML examples and bilingual instructions in the repository's `ex
 
 Consulter les exemples YAML génériques et la procédure bilingue dans le dossier `examples/` du dépôt. Activer les packages Home Assistant si nécessaire, remplacer les deux entités génériques et fusionner les secrets d’exemple dans secrets.yaml. Vérifier la configuration, redémarrer HA et PhotoFlow puis recharger le diaporama.
 
-POST `/api/temperature` on port 8098 with `Authorization: Bearer <local_temperature_key>` and `Content-Type: application/json`. Example bodies: `{"temperature":4.2,"unit":"°C"}` and `{"condition":"rainy","is_day":false}`. Temperature and weather conditions expire independently. Missing fields are unchanged; null clears the corresponding field. The weather entity never replaces measured temperature. Local mode has no direct Open-Meteo requests or attribution. The receive key is not a HA or slideshow credential. HTTP is unencrypted: use only on a trusted LAN; never expose the port to the internet.
+POST `/api/temperature` on the direct listener at port 8098 (not through Ingress) with `Authorization: Bearer <local_temperature_key>` and `Content-Type: application/json`. The receive key must be 16–128 letters, digits, hyphens or underscores and must differ from `access_key`. Example bodies: `{"temperature":4.2,"unit":"°C"}` and `{"condition":"rainy","is_day":false}`. Accepted conditions are `clear-night`, `cloudy`, `exceptional`, `fog`, `hail`, `lightning`, `lightning-rainy`, `partlycloudy`, `pouring`, `rainy`, `snowy`, `snowy-rainy`, `sunny`, `windy` and `windy-variant`. Temperature and weather conditions expire independently. Missing fields are unchanged; null clears the corresponding field. The weather entity never replaces measured temperature. Local mode has no direct Open-Meteo requests or attribution. The receive key is not a HA or slideshow credential. HTTP is unencrypted: use only on a trusted LAN; never expose the port to the internet.
 
 La température et les conditions expirent séparément. Un champ omis reste inchangé, null efface la valeur correspondante. La température mesurée n’est jamais remplacée par celle de l’entité météo. Aucune requête Open-Meteo directe ni attribution Open-Meteo en mode local. HTTP non chiffré : réseau local de confiance uniquement.
 
